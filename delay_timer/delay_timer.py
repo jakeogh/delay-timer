@@ -34,11 +34,12 @@ class DelayTimer:
         multiplier = float(multiplier)
         if end is not None:
             end = float(end)
-            assert end > start, "end must be greater than start"
+            # end == start is a fixed delay, which is a legitimate retry policy
+            assert end >= start, "end must be >= start"
         assert start > 0, "start must be positive"
-        assert (
-            multiplier > 1.0
-        ), "multiplier must be greater than 1.0 for exponential growth"
+        # multiplier == 1.0 is a constant delay; below 1.0 the delay decays
+        # toward zero and the caller busy-loops
+        assert multiplier >= 1.0, "multiplier must be >= 1.0"
         self.delay = start
         self.multiplier = multiplier
         self.end = end
