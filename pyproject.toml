@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "delay-timer"
-version = "1!0.0.1787109849"
+version = "1!0.0.1798150842"
 description = "Python class to use in delay loops"
 authors = [
     { name = "Justin Keogh", email = "github.com@v6y.net" },
